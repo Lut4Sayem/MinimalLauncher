@@ -50,6 +50,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -172,7 +173,7 @@ private fun FramesHome(info: HomeInfo, entries: List<HomeEntry>, actions: HomeAc
             Modifier
                 .align(Alignment.TopEnd)
                 .padding(top = 96.dp, end = 26.dp)
-                .width(maxWidth * 0.55f)
+                .width(maxWidth * 0.5f)
                 .height(maxHeight * 0.5f)
         )
 
@@ -210,7 +211,7 @@ private fun FramesHome(info: HomeInfo, entries: List<HomeEntry>, actions: HomeAc
         }
 
         // Left column: clock, search, apps.
-        Column(Modifier.padding(start = 20.dp, top = 120.dp).widthIn(max = maxWidth * 0.42f)) {
+        Column(Modifier.padding(start = 20.dp, top = 120.dp).widthIn(max = maxWidth * 0.38f)) {
             Column(Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = actions.openAlarms)) {
                 ClockDigits(info.hour, info.outlineDigits, p.fg, 64)
                 Box(Modifier.padding(vertical = 6.dp, horizontal = 4.dp).size(28.dp, 2.dp).background(p.accent))
@@ -324,7 +325,7 @@ private fun AppColumn(entries: List<HomeEntry>, onOpen: (HomeEntry) -> Unit) {
         ) {
             EntryGlyph(entry, p.fg, 20.dp)
             Spacer(Modifier.width(14.dp))
-            Text(entry.label, style = body(17.sp, p.fg), maxLines = 1)
+            Text(entry.label, style = body(17.sp, p.fg), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -460,7 +461,7 @@ private fun EditorialHome(info: HomeInfo, entries: List<HomeEntry>, actions: Hom
             Box {
                 Text(
                     "${info.weekday} ${info.month} ${info.now.dayOfMonth}",
-                    style = display(20.sp, p.fg).copy(fontWeight = FontWeight.ExtraBold),
+                    style = display(16.sp, p.fg).copy(fontWeight = FontWeight.ExtraBold),
                     modifier = Modifier.vertical()
                 )
                 Canvas(Modifier.matchParentSize()) {
