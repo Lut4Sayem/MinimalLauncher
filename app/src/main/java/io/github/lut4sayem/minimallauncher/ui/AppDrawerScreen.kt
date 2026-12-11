@@ -78,11 +78,11 @@ fun AppDrawerScreen(
     val results = remember(apps, query) { searchApps(apps, query) { it.name } }
     val searching = query.isNotBlank()
 
-    val rows = remember(results, searching) {
+    val rows: List<DrawerRow> = remember(results, searching) {
         if (searching) {
             results.map { DrawerRow.Item(it) }
         } else {
-            buildList {
+            buildList<DrawerRow> {
                 var last: Char? = null
                 results.forEach { app ->
                     val letter = app.indexLetter()

@@ -164,7 +164,7 @@ fun PosterBackground(
                 if (art != null) {
                     Canvas(Modifier.fillMaxSize()) { drawArtwork(art, transform) }
                 }
-                Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = dim)))
+                Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = maxOf(dim, transform.darken))))
             }
         }
         if (palette.layout == PosterLayout.FRAMES) {
