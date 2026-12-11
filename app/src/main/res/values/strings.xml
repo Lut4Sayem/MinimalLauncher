@@ -1,3 +1,5 @@
 <resources>
-    <string name="app_name">MinimalLauncher</string>
+    <string name="app_name">Minimal</string>
+    <string name="lock_service_label">Minimal: double-tap to lock</string>
+    <string name="lock_service_description">Lets Minimal lock your screen when you double-tap the home screen. It does not read anything on your screen.</string>
 </resources>

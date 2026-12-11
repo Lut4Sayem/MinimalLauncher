@@ -4,17 +4,17 @@ plugins {
 }
 
 android {
-    namespace = "com.example.minimallauncher"
+    namespace = "io.github.lut4sayem.minimallauncher"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.minimallauncher"
+        applicationId = "io.github.lut4sayem.minimallauncher"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
