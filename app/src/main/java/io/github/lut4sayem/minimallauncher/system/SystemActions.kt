@@ -1,6 +1,5 @@
 package io.github.lut4sayem.minimallauncher.system
 
-import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.app.SearchManager
@@ -11,11 +10,9 @@ import android.content.IntentFilter
 import android.content.pm.LauncherApps
 import android.net.Uri
 import android.os.BatteryManager
-import android.os.Build
 import android.provider.AlarmClock
 import android.provider.MediaStore
 import android.provider.Settings
-import android.view.accessibility.AccessibilityEvent
 import android.widget.Toast
 import io.github.lut4sayem.minimallauncher.model.AppInfo
 
@@ -68,20 +65,6 @@ fun Context.expandNotifications() {
     }
 }
 
-fun Context.lockScreen() {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
-        toast("Double-tap to lock needs Android 9 or newer")
-        return
-    }
-    val service = LockService.instance
-    if (service != null) {
-        service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN)
-    } else {
-        toast("Turn on \"Minimal: double-tap to lock\" in Accessibility")
-        safeStart(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-    }
-}
-
 fun Context.isDefaultLauncher(): Boolean {
     val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
     return packageManager.resolveActivity(intent, 0)?.activityInfo?.packageName == packageName
@@ -108,22 +91,3 @@ private fun Context.safeStart(intent: Intent) {
     }
 }
 
-/** Only used to lock the screen on double-tap (GLOBAL_ACTION_LOCK_SCREEN). It reads no screen content. */
-class LockService : AccessibilityService() {
-    override fun onServiceConnected() {
-        instance = this
-    }
-
-    override fun onUnbind(intent: Intent?): Boolean {
-        instance = null
-        return super.onUnbind(intent)
-    }
-
-    override fun onAccessibilityEvent(event: AccessibilityEvent?) = Unit
-    override fun onInterrupt() = Unit
-
-    companion object {
-        var instance: LockService? = null
-            private set
-    }
-}

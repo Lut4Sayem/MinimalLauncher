@@ -50,7 +50,6 @@ import io.github.lut4sayem.minimallauncher.model.HomeEntry
 import io.github.lut4sayem.minimallauncher.system.expandNotifications
 import io.github.lut4sayem.minimallauncher.system.isDefaultLauncher
 import io.github.lut4sayem.minimallauncher.system.launchApp
-import io.github.lut4sayem.minimallauncher.system.lockScreen
 import io.github.lut4sayem.minimallauncher.system.openAlarms
 import io.github.lut4sayem.minimallauncher.system.openAppInfo
 import io.github.lut4sayem.minimallauncher.system.openCalendar
@@ -186,7 +185,6 @@ fun Launcher(homePresses: Int) {
             GestureAction.SEARCH -> openDrawer(true)
             GestureAction.NOTIFICATIONS -> context.expandNotifications()
             GestureAction.CAMERA -> context.openCamera()
-            GestureAction.LOCK -> context.lockScreen()
             GestureAction.CUSTOMISE -> screen = Screen.CUSTOMISE
             GestureAction.WEB_SEARCH -> context.webSearch("")
         }

@@ -37,7 +37,6 @@ enum class GestureAction(val label: String) {
     SEARCH("Search"),
     NOTIFICATIONS("Notifications"),
     CAMERA("Camera"),
-    LOCK("Lock screen"),
     CUSTOMISE("Customise"),
     WEB_SEARCH("Web search")
 }
@@ -47,7 +46,7 @@ val DEFAULT_GESTURES = mapOf(
     Gesture.SWIPE_DOWN to GestureAction.NOTIFICATIONS,
     Gesture.SWIPE_LEFT to GestureAction.CAMERA,
     Gesture.SWIPE_RIGHT to GestureAction.SEARCH,
-    Gesture.DOUBLE_TAP to GestureAction.LOCK,
+    Gesture.DOUBLE_TAP to GestureAction.NONE,
     Gesture.LONG_PRESS to GestureAction.CUSTOMISE
 )
 

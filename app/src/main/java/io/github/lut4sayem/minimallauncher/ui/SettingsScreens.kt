@@ -442,11 +442,6 @@ fun GesturesScreen(
                 if (i < Gesture.entries.lastIndex) Hairline(Modifier.fillMaxWidth())
             }
         }
-        Spacer(Modifier.height(14.dp))
-        Text(
-            "Lock screen uses a small accessibility service that only locks the phone. Android asks you to turn it on the first time.",
-            style = body(13.sp, p.muted, FontWeight.Medium)
-        )
     }
 }
 
