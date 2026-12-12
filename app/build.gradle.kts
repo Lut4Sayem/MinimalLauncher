@@ -4,23 +4,41 @@ plugins {
 }
 
 android {
-    namespace = "com.example.minimallauncher"
+    namespace = "io.github.lut4sayem.minimallauncher"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.minimallauncher"
+        applicationId = "io.github.lut4sayem.minimallauncher"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 3
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("release") {
+            // CI passes the keystore through env vars; local builds fall back to debug signing.
+            val keystore = System.getenv("KEYSTORE_FILE").orEmpty()
+            if (keystore.isNotEmpty()) {
+                storeFile = file(keystore)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = if (System.getenv("KEYSTORE_FILE").isNullOrEmpty()) {
+                signingConfigs.getByName("debug")
+            } else {
+                signingConfigs.getByName("release")
+            }
             optimization {
                 enable = false
             }
